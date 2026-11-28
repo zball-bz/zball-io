@@ -9,12 +9,21 @@ jobs:
   build-deploy:
     runs-on: ubuntu-latest
     steps:
-      # books/<slug>: each book a submodule; private WIP books use BOOKS_TOKEN
-      # when configured, falling back to github.token for public submodules
       - uses: actions/checkout@v4
-        with:
-          submodules: true
-          token: ${{ secrets.BOOKS_TOKEN || github.token }}
+      # books/<slug>: each book a submodule; private WIP books authenticate via
+      # a read-only deploy key (BOOKS_SSH_KEY) while public submodules use HTTPS
+      - name: checkout book submodules
+        env:
+          BOOKS_SSH_KEY: ${{ secrets.BOOKS_SSH_KEY }}
+        run: |
+          if [ -n "$BOOKS_SSH_KEY" ]; then
+            KEY_FILE="$(mktemp)"
+            chmod 600 "$KEY_FILE"
+            printf '%s\n' "$BOOKS_SSH_KEY" > "$KEY_FILE"
+            export GIT_SSH_COMMAND="ssh -i $KEY_FILE -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          fi
+          git submodule update --init --recursive
+          [ -n "${KEY_FILE:-}" ] && rm -f "$KEY_FILE" || true
       - uses: actions/setup-node@v4
         with:
           node-version: 22

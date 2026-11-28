@@ -18,17 +18,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
-          token: ${{ secrets.BOOKS_TOKEN || github.token }}
       - name: move the submodule and commit
         env:
           SLUG: ${{ inputs.slug }}
           GH_TOKEN: ${{ github.token }}
+          BOOKS_SSH_KEY: ${{ secrets.BOOKS_SSH_KEY }}
         run: |
           case "$SLUG" in ''|*[!a-z0-9-]*) echo "not a slug: $SLUG"; exit 1;; esac
+          if [ -n "$BOOKS_SSH_KEY" ]; then
+            KEY_FILE="$(mktemp)"
+            chmod 600 "$KEY_FILE"
+            printf '%s\n' "$BOOKS_SSH_KEY" > "$KEY_FILE"
+            export GIT_SSH_COMMAND="ssh -i $KEY_FILE -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          fi
+          git submodule update --init --recursive
           test -f "books/$SLUG/tsm.project.json" || { echo "books/$SLUG is not a book"; exit 1; }
           git submodule update --remote "books/$SLUG"
+          [ -n "${KEY_FILE:-}" ] && rm -f "$KEY_FILE" || true
           if git diff --quiet; then echo "books/$SLUG is at its latest"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
