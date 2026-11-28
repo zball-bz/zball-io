@@ -8,7 +8,7 @@
 <meta name="robots" content="{{ robots }}">
 {%- endif %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="zball">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+SC:wght@400;700&display=swap">
 <script>try { if (localStorage.getItem('zb-toc') === 'closed') document.documentElement.dataset.toc = 'closed'; } catch {}</script>
 <style>
 /* Latin face is SELF-HOSTED and declared to the engine (pages-design.md §1):
@@ -24,6 +24,9 @@
   font-weight: 400; font-style: normal; font-display: block; }
 @font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/plex-mono-700.woff2') format('woff2');
   font-weight: 700; font-style: normal; font-display: block; }
+/* math: New Computer Modern Math (GUST Font License), declared with .tsmf metrics */
+@font-face { font-family: 'NewComputerModernMath'; src: url('/fonts/newcm-math.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: block; }
 </style>
 <style>
 :root { --paper:#faf8f2; --ink:#1c1a17; --muted:#8a857c; --line:#e4dfd4; --accent:#1a5276; }
