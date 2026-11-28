@@ -3,3 +3,4 @@ vendor/
 _site/
 .wrangler/
 books.local.json
+.dev.vars

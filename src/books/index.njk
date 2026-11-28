@@ -6,8 +6,8 @@ permalink: /books/
 {%- if books.list.length %}
 <ul class="book-list">
 {%- for b in books.list %}
-  <li><a href="{{ b.url }}">{{ b.title }}</a>{% if b.subtitle %} <span class="sub">{{ b.subtitle }}</span>{% endif %}
-    <div class="count">已发布 {{ b.published }} 章{% if b.chapters > b.published %}（共 {{ b.chapters }} 章）{% endif %}</div></li>
+  <li><a href="{{ b.url }}"{% if b.locked %} data-zb-locked{% endif %}>{{ b.title }}{% if b.locked %}<svg class="book-lock" viewBox="0 0 16 16" width="13" height="13" aria-label="需口令访问"><title>需口令访问</title><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 1 1 7 0v2h.75c.69 0 1.25.56 1.25 1.25v5.5c0 .69-.56 1.25-1.25 1.25h-8.5c-.69 0-1.25-.56-1.25-1.25v-5.5C2.5 7.56 3.06 7 3.75 7H4.5Zm1.5 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>{% endif %}</a>{% if b.subtitle %} <span class="sub">{{ b.subtitle }}</span>{% endif %}
+    <div class="count">{% if b.locked %}写作中 · 需口令{% else %}已发布 {{ b.published }} 章{% if b.chapters > b.published %}（共 {{ b.chapters }} 章）{% endif %}{% endif %}</div></li>
 {%- endfor %}
 </ul>
 {%- else %}

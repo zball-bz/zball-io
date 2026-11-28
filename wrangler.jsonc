@@ -1,11 +1,14 @@
-// zball.io — Cloudflare Workers static assets (assets-only worker).
+// zball.io — Cloudflare Workers static assets + edge password gate for WIP books.
 {
   "name": "zball-io",
+  "main": "worker.mjs",
   "compatibility_date": "2026-08-01",
   "assets": {
     "directory": "./_site",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/books/apa", "/books/apa/*"]
   },
   "routes": [
     { "pattern": "zball.io", "custom_domain": true },

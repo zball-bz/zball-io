@@ -4,6 +4,6 @@ export default {
   eleventyExcludeFromCollections: true,
   eleventyComputed: {
     tsr: (data) => data.bp?.tsr,
-    robots: (data) => (data.bp?.draft ? 'noindex' : undefined),
+    robots: (data) => (data.bp?.locked ? 'noindex, nofollow' : (data.bp?.draft ? 'noindex' : undefined)),
   },
 };
