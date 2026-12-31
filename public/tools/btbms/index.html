@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="BTBMS 和弱 ω-Y 序数记号的双向转换器。C++ 与 WebAssembly 在浏览器本地计算，提供祖先记录和往返校验。">
+  <meta name="description" content="BTBMS 和弱 ω-Y 序数记号的双向转换器。C++ 与 WebAssembly 在浏览器本地计算，提供 ω-Y 山脉、祖先记录和往返校验。">
   <title>BTBMS ↔ ω-Y · 序数记号转换器</title>
-  <link rel="icon" href="./assets/ebb1382e0e19/mark.svg">
+  <link rel="icon" href="./assets/add8aa980038/mark.svg">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem('bt.theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./assets/ebb1382e0e19/style.css">
+  <link rel="stylesheet" href="./assets/add8aa980038/style.css">
 </head>
 <body>
   <header class="mast">
     <div class="wrap nav">
-      <a class="brand" href="https://zball.io/" aria-label="zball.io"><img src="./assets/ebb1382e0e19/mark.svg" alt="" width="30" height="30">zball.io</a>
+      <a class="brand" href="https://zball.io/" aria-label="zball.io"><img src="./assets/add8aa980038/mark.svg" alt="" width="30" height="30">zball.io</a>
       <nav>
         <button id="help" data-title="help"><i data-icon="book"></i><span data-text="help">使用说明</span></button>
         <a href="https://github.com/zball-bz/BTBMS-OmegaY-Converter" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-icon="github"></i><span>GitHub</span></a>
@@ -93,23 +93,46 @@
     </section>
     <section class="diagram" id="diagram" hidden>
       <div class="graph-head">
-        <h2 data-text="structure">ω-Y 祖先记录</h2>
+        <h2 id="diagramTitle">ω-Y 山脉</h2>
         <button id="explain" class="icon-button" data-title="explain"><i data-icon="info"></i></button>
         <div class="legend">
           <span><b></b><span data-text="first">底父</span></span>
           <span><b></b><span data-text="additional">其余记录</span></span>
         </div>
-        <div class="segmented" id="views">
-          <button id="plot" aria-pressed="true" data-title="diagram"><i data-icon="chart"></i></button>
-          <button id="list" aria-pressed="false" data-title="table"><i data-icon="table"></i></button>
+        <div class="segmented" id="views" role="group" aria-label="ω-Y">
+          <button id="mount" aria-pressed="true" data-title="mountain"><i data-icon="mount"></i><span data-text="mountLabel">山脉</span></button>
+          <button id="plot" aria-pressed="false" data-title="diagram"><i data-icon="chart"></i><span data-text="arcLabel">弧线</span></button>
+          <button id="list" aria-pressed="false" data-title="table"><i data-icon="table"></i><span data-text="tableLabel">表格</span></button>
         </div>
+        <button id="closeDiagram" class="icon-button" data-title="close"><i data-icon="close"></i></button>
       </div>
-      <div id="graphView">
+      <div id="mountainView">
+        <div class="ridge-bar">
+          <div id="mountainMeta" class="meta"></div>
+          <div class="ridge-tools">
+            <button id="rowBase" data-title="rowBase" aria-pressed="false"></button>
+            <span class="ridge-divider"></span>
+            <button id="zoomOut" data-title="zoomOut" class="icon-button"><i data-icon="minus"></i></button>
+            <button id="zoomReset" data-title="zoomReset">100%</button>
+            <button id="zoomIn" data-title="zoomIn" class="icon-button"><i data-icon="plus"></i></button>
+            <span class="ridge-divider"></span>
+            <button id="download" data-title="download" class="icon-button"><i data-icon="download"></i></button>
+            <button id="enlarge" data-title="enlarge" class="icon-button"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div id="ridgeMessage" hidden></div>
+        <div id="mountScroll" tabindex="0" role="region" aria-labelledby="diagramTitle">
+          <div id="mountain"></div>
+        </div>
+        <div id="cellDetail" class="selection"></div>
+      </div>
+      <div id="graphView" hidden>
         <div class="plot-area" id="plotArea"><div id="graph"></div></div>
         <div id="selection" class="selection"></div>
       </div>
       <div id="tableView" hidden></div>
     </section>
+    <dialog id="largeDiagram" aria-labelledby="diagramTitle"></dialog>
     <footer>
       <span class="powered"><span class="chip">C++</span><span>WebAssembly</span></span>
       <div><a href="https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/main/STATUS.md" target="_blank" rel="noopener noreferrer" data-text="status">证明状态</a>
@@ -122,6 +145,7 @@
   </dialog>
   <div id="toast" hidden role="status" aria-live="polite"></div>
   <noscript>请开启 JavaScript 以加载本地 WebAssembly 转换器。</noscript>
-  <script src="./assets/ebb1382e0e19/app.js" defer></script>
+  <script src="./assets/add8aa980038/mountain.js" defer></script>
+  <script src="./assets/add8aa980038/app.js" defer></script>
 </body>
 </html>
