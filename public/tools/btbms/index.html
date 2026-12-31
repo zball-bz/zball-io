@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="BTBMS 和弱 ω-Y 序数记号的双向转换器。C++ 与 WebAssembly 在浏览器本地计算，提供祖先记录和往返校验。">
+  <title>BTBMS ↔ ω-Y · 序数记号转换器</title>
+  <link rel="icon" href="./assets/ebb1382e0e19/mark.svg">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('bt.theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./assets/ebb1382e0e19/style.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap nav">
+      <a class="brand" href="https://zball.io/" aria-label="zball.io"><img src="./assets/ebb1382e0e19/mark.svg" alt="" width="30" height="30">zball.io</a>
+      <nav>
+        <button id="help" data-title="help"><i data-icon="book"></i><span data-text="help">使用说明</span></button>
+        <a href="https://github.com/zball-bz/BTBMS-OmegaY-Converter" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-icon="github"></i><span>GitHub</span></a>
+        <b class="nav-div"></b>
+        <button id="language" lang="en" aria-label="English"><i data-icon="globe"></i><span>EN</span></button>
+        <button id="theme" class="icon-button" data-title="theme"><i data-icon="moon"></i></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1>BTBMS <svg class="both" viewBox="0 0 54 38" aria-hidden="true"><path d="M3 12h46l-9-9M51 26H5l9 9"/></svg> <span class="omega">ω</span>-Y</h1>
+        <p data-text="subtitle">序数记号双向转换器</p>
+      </div>
+      <div class="engraving" aria-hidden="true"><svg id="ribbon" viewBox="0 0 480 160"></svg></div>
+    </section>
+    <section aria-label="Converter" id="calculator">
+      <div class="tools">
+        <div class="examples">
+          <span class="eyebrow" data-text="examples">示例</span>
+          <div id="examples"></div>
+        </div>
+        <span class="local"><i data-icon="lock"></i><span data-text="local">仅在本机计算</span></span>
+      </div>
+      <div class="pair" id="pair">
+        <section class="pane source">
+          <div class="pane-heading">
+            <label for="entry" id="sourceTitle">ω-Y</label>
+            <span class="tag" data-text="input">输入</span>
+            <div class="actions">
+              <button id="paste" data-title="paste"><i data-icon="paste"></i><span data-text="paste">粘贴</span></button>
+              <button id="clear" class="icon-button" data-title="clear"><i data-icon="trash"></i></button>
+            </div>
+          </div>
+          <div class="writing">
+            <textarea id="entry" spellcheck="false" translate="no" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="error" rows="4">1, 4, 5, 2, 6, 9, 17, 13,
+5, 16, 26, 61, 54, 82, 93</textarea>
+          </div>
+          <div class="pane-foot">
+            <div id="sourceMeta" class="meta"></div>
+            <button id="run" class="primary"><span data-text="convert">转换</span><i data-icon="arrow"></i></button>
+          </div>
+        </section>
+        <button id="swap" aria-label="交换输入与输出" data-title="swap"><i data-icon="swap"></i></button>
+        <section class="pane target">
+          <div class="pane-heading">
+            <h2 id="targetTitle">BTBMS</h2>
+            <span class="tag" data-text="output">输出</span>
+            <div class="segmented" id="displayMode">
+              <button id="typeset" aria-pressed="true" data-text="typeset">排版</button>
+              <button id="plain" aria-pressed="false" data-text="plain">文本</button>
+            </div>
+          </div>
+          <div class="writing" id="targetArea">
+            <output id="output" for="entry" tabindex="0" aria-live="off"></output>
+            <div id="error" hidden role="alert"><i data-icon="alert"></i><span></span></div>
+          </div>
+          <div class="pane-foot">
+            <div id="targetMeta" class="meta"></div>
+            <button id="copy" class="secondary" disabled><i data-icon="copy"></i><span data-text="copy">复制结果</span></button>
+          </div>
+        </section>
+      </div>
+      <div class="feedback">
+        <span id="notice" class="status" role="status" aria-live="polite"><i data-icon="loader"></i><span data-text="starting">正在加载计算模块</span></span>
+        <div class="options">
+          <label id="compactLabel" hidden><input type="checkbox" id="compact"><span data-text="compact">压缩重复列</span></label>
+          <label class="live"><input type="checkbox" id="live" role="switch" checked><span class="toggle"></span><span data-text="live">实时转换</span></label>
+        </div>
+      </div>
+    </section>
+    <section class="diagram" id="diagram" hidden>
+      <div class="graph-head">
+        <h2 data-text="structure">ω-Y 祖先记录</h2>
+        <button id="explain" class="icon-button" data-title="explain"><i data-icon="info"></i></button>
+        <div class="legend">
+          <span><b></b><span data-text="first">底父</span></span>
+          <span><b></b><span data-text="additional">其余记录</span></span>
+        </div>
+        <div class="segmented" id="views">
+          <button id="plot" aria-pressed="true" data-title="diagram"><i data-icon="chart"></i></button>
+          <button id="list" aria-pressed="false" data-title="table"><i data-icon="table"></i></button>
+        </div>
+      </div>
+      <div id="graphView">
+        <div class="plot-area" id="plotArea"><div id="graph"></div></div>
+        <div id="selection" class="selection"></div>
+      </div>
+      <div id="tableView" hidden></div>
+    </section>
+    <footer>
+      <span class="powered"><span class="chip">C++</span><span>WebAssembly</span></span>
+      <div><a href="https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/main/STATUS.md" target="_blank" rel="noopener noreferrer" data-text="status">证明状态</a>
+        <a href="https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/main/BTBMS-omegaY.zh-CN.pdf" target="_blank" rel="noopener noreferrer"><span data-text="paper">论文 PDF</span><i data-icon="external"></i></a></div>
+    </footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="dialog-head"><h2 id="guideTitle" data-text="help">使用说明</h2><button id="close" class="icon-button" data-title="close"><i data-icon="close"></i></button></div>
+    <div class="dialog-body" id="guideText"></div>
+  </dialog>
+  <div id="toast" hidden role="status" aria-live="polite"></div>
+  <noscript>请开启 JavaScript 以加载本地 WebAssembly 转换器。</noscript>
+  <script src="./assets/ebb1382e0e19/app.js" defer></script>
+</body>
+</html>
